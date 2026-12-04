@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff4f7">
+<title>What Color Are You? — 你的灵魂代表色</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Sans+SC:wght@400;500;600;700&display=swap');
+:root{--ink:#65495a;--muted:#9b7e8d;--pink:#f2afc4;--paper:#fffaf9;--line:#f0dce4}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:'Noto Sans SC',sans-serif;background:radial-gradient(ellipse at 10% 5%,#ffe4ed 0,transparent 34%),radial-gradient(ellipse at 92% 18%,#eee3fa 0,transparent 32%),linear-gradient(135deg,#fff8f7,#fff2f6 55%,#f8f1fb);overflow-x:hidden}
+body:before,body:after{content:"✿";position:fixed;color:#e9b4c8;opacity:.35;font-size:120px;pointer-events:none;z-index:0}body:before{top:8%;left:-30px;transform:rotate(-18deg)}body:after{bottom:3%;right:-20px;color:#cbb6dc;transform:rotate(20deg)}
+.shell{position:relative;z-index:1;width:min(760px,calc(100% - 30px));margin:30px auto 50px}.top{text-align:center;margin:0 auto 20px}.eyebrow{letter-spacing:.22em;font-size:11px;color:#b27f96;font-weight:700}.brand{font-family:'DM Serif Display',serif;font-size:clamp(35px,8vw,58px);line-height:1.1;margin:10px 0 5px;color:#855c73}.subtitle{font-size:14px;color:var(--muted);letter-spacing:.08em}.card{background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.95);box-shadow:0 18px 55px rgba(160,111,137,.13);border-radius:28px;padding:clamp(22px,5vw,42px);backdrop-filter:blur(12px)}
+.hero-art{height:150px;border-radius:20px;margin:22px 0;background:linear-gradient(120deg,#f6c5d5,#e8d7f1 52%,#f8e8d8);position:relative;overflow:hidden;display:grid;place-items:center}
+.hero-art:before{content:"";position:absolute;width:210px;height:210px;border:1px solid #ffffffa8;border-radius:50%;box-shadow:0 0 0 18px #ffffff24,0 0 0 38px #ffffff18}
+.flower{font-size:62px;filter:drop-shadow(0 7px 8px #b77c9933);z-index:1}.spark{position:absolute;color:#fff;font-size:22px}.s1{left:18%;top:22%}.s2{right:20%;bottom:20%}.intro{text-align:center;line-height:1.9;color:#886d7b;font-size:14px;max-width:500px;margin:0 auto 22px}
+button{border:0;cursor:pointer;font:inherit;transition:.2s}button:focus-visible,.option:focus-visible{outline:3px solid #c38ca7;outline-offset:3px}.primary{display:block;margin:0 auto;background:linear-gradient(110deg,#e99fba,#c8a8d9);color:white;padding:14px 30px;border-radius:999px;font-weight:700;box-shadow:0 8px 18px #d9a4bf55}.primary:hover{transform:translateY(-2px);filter:saturate(1.08)}.secondary{background:#fff4f7;color:#9d6d83;padding:11px 18px;border-radius:999px;border:1px solid #f2dce5;font-size:13px}
+.progress-wrap{display:flex;justify-content:space-between;align-items:center;color:#a17e90;font-size:12px;margin-bottom:12px}.progress{height:7px;border-radius:10px;background:#f5e7ed;overflow:hidden;margin-bottom:27px}.bar{height:100%;width:0;background:linear-gradient(90deg,#efa9c2,#c8addf);border-radius:10px;transition:width .3s}
+.category{font-size:11px;letter-spacing:.15em;color:#c18ba3;font-weight:700}.question{font-size:clamp(21px,5vw,27px);line-height:1.5;margin:10px 0 7px}.hint{font-size:13px;color:#a58b98;margin:0 0 23px}.options{display:grid;gap:11px}.option{width:100%;text-align:left;background:#fffafb;border:1px solid #f0dfe6;border-radius:16px;padding:15px 17px;color:#775b69;display:flex;align-items:center;gap:13px;line-height:1.55}.option:hover{border-color:#e3aec3;background:#fff4f8;transform:translateY(-1px)}.option.selected{background:#fff0f5;border-color:#d99bb5;box-shadow:0 0 0 2px #f7dce7 inset}.letter{width:29px;height:29px;flex:0 0 29px;border-radius:50%;background:#f8e7ee;color:#b77f98;display:grid;place-items:center;font-size:12px;font-weight:700}.nav{display:flex;justify-content:space-between;align-items:center;margin-top:24px;gap:10px}.nav .primary{margin:0 0 0 auto;padding:12px 27px}.nav button:disabled{opacity:.4;cursor:not-allowed}
+.result{text-align:center}.result-kicker{font-size:11px;letter-spacing:.2em;color:#b17c95;font-weight:700}.result-name{font-family:'DM Serif Display',serif;font-size:clamp(31px,7vw,46px);margin:8px 0 0}.result-cn{font-size:19px;margin:0 0 18px;color:#9a7185}.swatch{height:180px;border-radius:22px;display:flex;align-items:flex-end;justify-content:flex-end;padding:18px;margin:0 auto 12px;box-shadow:inset 0 0 0 1px #ffffff50}.hex{font-family:monospace;font-size:17px;letter-spacing:.08em;padding:8px 12px;background:#ffffffb8;border-radius:10px;color:#65495a}.copyline{font-size:12px;color:#a28694;margin-bottom:25px}.desc{text-align:left;line-height:1.9;color:#806878;font-size:14px;background:#fff8fa;border-radius:18px;padding:19px;margin:18px 0}.desc strong{color:#8d5e77}.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0 24px}.tag{font-size:12px;background:#f9eaf0;color:#a16f86;border-radius:999px;padding:7px 12px}.palette{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 24px;text-align:left}.chip{min-width:0}.chip-color{height:48px;border-radius:11px;margin-bottom:7px}.chip-name{font-size:12px;color:#806878}.chip-hex{font-size:10px;color:#ad94a0;font-family:monospace}.result-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px}.note{font-size:11px;color:#b39aa6;margin-top:22px}.hidden{display:none!important}
+@media(max-width:480px){.shell{margin-top:18px}.card{border-radius:23px}.hero-art{height:125px}.swatch{height:145px}.palette{gap:7px}}
+@media print{body{background:white}.shell{width:100%;margin:0}.card{box-shadow:none;border:0}.result-actions,.note{display:none}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top"><div class="eyebrow">A LITTLE JOURNEY INTO YOU</div><div class="brand">What Color Are You?</div><div class="subtitle">发现你的灵魂代表色 · FIND YOUR SOUL COLOR</div></header>
+<section class="card" id="intro">
+  <div class="hero-art"><span class="spark s1">✧</span><span class="flower">🌷</span><span class="spark s2">✦</span></div>
+  <p class="intro">如果你的性格、情绪与生活方式是一种颜色，会是什么模样？<br>回答 10 个关于性格、审美、关系与生活偏好的小问题，收下一张专属的灵魂色卡。</p>
+  <button class="primary" id="start">开始探索　✦</button>
+  <p class="note">没有标准答案，选择最接近真实自己的那一个就好。</p>
+</section>
+<section class="card hidden" id="quiz">
+  <div class="progress-wrap"><span id="step">QUESTION 01 / 10</span><span id="pct">8%</span></div><div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="category" id="category"></div><h2 class="question" id="question"></h2><p class="hint">凭第一直觉选择，不必想太久。</p>
+  <div class="options" id="options"></div>
+  <div class="nav"><button class="secondary" id="back">← 上一题</button><button class="primary" id="next" disabled>下一题 →</button></div>
+</section>
+<section class="card hidden" id="result">
+  <div class="result">
+    <div class="result-kicker">YOUR SOUL COLOR</div><h1 class="result-name" id="name"></h1><div class="result-cn" id="cn"></div>
+    <div class="swatch" id="swatch"><span class="hex" id="hex"></span></div><div class="copyline">HEX COLOR · <span id="hexline"></span></div>
+    <div class="desc"><strong>你的颜色性格</strong><br><span id="description"></span></div>
+    <div class="result-kicker">YOUR KEYWORDS</div><div class="tags" id="tags"></div>
+    <div class="result-kicker">YOUR SUPPORTING COLORS</div><div class="palette" id="palette"></div>
+    <div class="result-actions"><button class="primary" id="copy">复制色号</button><button class="secondary" id="save">保存结果卡</button><button class="secondary" id="again">重新测试</button></div>
+    <p class="note">这是一份关于自我感受的趣味测试，不是心理诊断。愿你在颜色里遇见一点新的自己。</p>
+  </div>
+</section>
+</main>
+<script>
+const questions=[
+{c:"PERSONALITY · 性格",q:"当你终于拥有一段完全属于自己的空闲时间，你更想？",a:["窝在舒服的地方，慢慢享受安静","出门走走，去发现一点新鲜事","做点喜欢的创作，让灵感自由流动","约重要的人见面，分享生活里的小事"]},
+{c:"AESTHETIC · 审美",q:"下面哪一种画面最容易让你心动？",a:["春日花园、蝴蝶与柔软的花瓣","雨后的海边，远处是安静的蓝色天际","阳光穿过树叶，落在绿色草地上","烛光、旧书与暖棕色的木质家具"]},
+{c:"EMOTION · 情绪",q:"心情低落的时候，你最希望得到什么？",a:["一个温柔的拥抱，以及被认真倾听","一点独处空间，等自己慢慢整理好","换个环境，去散步或看看新的风景","有人陪我做点轻松有趣的事"]},
+{c:"FOOD · 食物偏好",q:"如果现在可以选一份最想吃的东西，你会选？",a:["草莓蛋糕、奶油泡芙这类甜点","清爽的水果、沙拉或酸奶碗","热腾腾的汤、炖菜或家常料理","香料丰富、酸辣开胃的食物"]},
+{c:"LIFESTYLE · 生活",q:"你理想中的周末更接近哪一种？",a:["鲜花、电影和舒适的居家时光","临时起意的小旅行，路线不必规划","逛展、看书、听音乐，给自己充电","和朋友聚餐聊天，热热闹闹地过一天"]},
+{c:"RELATIONSHIPS · 关系",q:"在一段重要的关系里，你最珍惜？",a:["细水长流的关心与温柔","坦诚直接，彼此尊重边界","一起成长，互相鼓励和启发","有趣的灵魂，以及自在的默契"]},
+{c:"DREAMS · 梦想",q:"如果明天就能出发旅行，你会选？",a:["开满花的小镇与浪漫街道","雪山、湖泊与辽阔的天空","森林、植物园与宁静乡野","灯火璀璨的城市与热闹街区"]},
+{c:"FOOD · 味觉记忆",q:"哪一种味道最像你会反复想念的 comfort food？",a:["香草、牛奶、蜂蜜一类柔和的甜香","柠檬、莓果或气泡饮的清新酸甜","烤面包、坚果、焦糖的温暖香气","咖喱、辣椒、蒜香等浓郁鲜明的味道"]},
+{c:"INNER WORLD · 内心",q:"你觉得自己更像哪一种天气？",a:["温柔的春日晴天","薄雾笼罩的清晨","午后明亮的阳光","雨后清爽、空气透明的傍晚"]},
+{c:"FUTURE · 未来",q:"想象未来的自己，你最希望她？",a:["仍然柔软，依旧敢于热爱","自在坚定，拥有辽阔的世界","持续好奇，活得丰盛而有趣","从容笃定，心里有光也有方向"]}
+];
+const colors=[
+{name:"Cherry Blossom Pink",cn:"樱花粉",hex:"#F2AFC4",desc:"你拥有柔软而丰沛的情感，愿意认真对待喜欢的人与事。你对美有敏锐的感受力，也有自己的审美与坚持。温柔不是没有主见，而是你选择用柔软的方式面对世界。",tags:["浪漫","感性","细腻","富有想象力"],support:[["薰衣草紫","#DCC7E8"],["奶油白","#FFF1E8"],["玫瑰粉","#E9A4B9"]]},
+{name:"Misty Blue",cn:"雾霾蓝",hex:"#829EB3",desc:"你安静而清醒，拥有稳定的内在节奏。你不急着向所有人解释自己，更重视真诚、空间与深度。你的温柔像一片安静的天空，让人靠近时感到安心。",tags:["沉静","理性","可靠","温柔"],support:[["云朵白","#F2F0ED"],["灰紫色","#B9AEC8"],["雾绿色","#A8B9B0"]]},
+{name:"Lavender Haze",cn:"薰衣草紫",hex:"#C8B2D9",desc:"你的内心有一座丰富的小花园，敏感、好奇，也乐于从日常里发现不寻常的美。你既有浪漫的想象，也保留着独立思考的空间。",tags:["梦幻","好奇","创造力","敏锐"],support:[["樱花粉","#F2AFC4"],["月光银","#D9D9E2"],["丁香紫","#B89ACB"]]},
+{name:"Buttercream",cn:"奶油黄",hex:"#F3D995",desc:"你像一束温暖的日光，珍惜生活里简单而真实的快乐。你的明亮不一定张扬，却能让周围的人放松下来。你相信小小的好事也值得庆祝。",tags:["乐观","温暖","亲和","热情"],support:[["奶油白","#FFF4DF"],["蜜桃粉","#F2B9A8"],["浅橄榄绿","#B9BE91"]]},
+{name:"Sage Green",cn:"鼠尾草绿",hex:"#A9B9A0",desc:"你重视平衡与成长，愿意给自己和别人留出呼吸的空间。你不追逐喧闹的光芒，而是在自己的节奏里扎根、舒展，慢慢成为更自在的人。",tags:["平和","包容","自然","有韧性"],support:[["燕麦白","#F0E9DC"],["浅苔绿","#84977D"],["灰蓝色","#A8BAC6"]]},
+{name:"Midnight Blue",cn:"午夜蓝",hex:"#354B70",desc:"你有深度，也有不轻易示人的热忱。你习惯认真观察、独立判断，对真正重要的事有坚定的立场。你的安静不是疏离，而是一种有力量的专注。",tags:["坚定","深刻","独立","专注"],support:[["雾蓝色","#829EB3"],["银灰色","#C8CBD3"],["星空紫","#77718F"]]},
+{name:"Peach Sorbet",cn:"蜜桃橘",hex:"#F2B49B",desc:"你热爱鲜活的体验，愿意表达，也愿意拥抱变化。你身上有一种自然的亲切感，让平凡的日子也变得有滋有味。",tags:["活力","坦率","热情","有趣"],support:[["奶杏色","#F5DCCB"],["珊瑚粉","#E98F8B"],["浅金色","#E9CB91"]]},
+{name:"Cocoa Brown",cn:"可可棕",hex:"#9A7664",desc:"你踏实、细致，重视真实而长久的东西。比起华丽的承诺，你更相信稳定的行动。你有自己的温度，也懂得在复杂的世界里守住珍贵之物。",tags:["踏实","真诚","成熟","体贴"],support:[["燕麦奶","#E8D9C8"],["焦糖色","#BD8A63"],["灰粉色","#D6B8B8"]]},
+{name:"Rose Wine",cn:"玫瑰酒红",hex:"#A65E76",desc:"你有热烈的一面，也有不轻易妥协的底色。你重视情感的浓度，敢于表达喜恶，并愿意为自己认定的事物投入。",tags:["热烈","自信","深情","有主见"],support:[["浅玫瑰粉","#E7B9C6"],["香槟色","#E5D0B2"],["莓果紫","#81516F"]]},
+{name:"Pearl Silver",cn:"珍珠银",hex:"#C5C7D0",desc:"你敏锐、克制，擅长留意细节与不同角度。你不需要过多装饰来证明自己，清晰、诚实与恰到好处的距离，就是你的独特气质。",tags:["细腻","清醒","优雅","独立"],support:[["雾蓝色","#A7BBCB"],["月白色","#F5F3F0"],["淡丁香","#D4C9DE"]]},
+{name:"Mint Cream",cn:"薄荷奶绿",hex:"#B8D5C3",desc:"你喜欢轻盈、自在的感觉，对新鲜事物保持开放。你愿意尝试，也懂得照顾自己的状态。你的存在像一阵清风，让人重新感到生活有许多可能。",tags:["清新","自由","开放","灵动"],support:[["薄雾白","#F2F5ED"],["浅湖蓝","#A9CED0"],["柠檬奶黄","#E8E5B1"]]},
+{name:"Lilac Grey",cn:"丁香灰",hex:"#AAA0B8",desc:"你兼具感性与理性，能体会复杂的情绪，也愿意给事情一点时间。你有细腻的观察力，不追求标准答案，而是慢慢找到适合自己的表达。",tags:["内省","温和","观察力","细致"],support:[["灰粉色","#D9B9C5"],["雾蓝色","#9FB1C2"],["珍珠白","#EAE8E8"]]}
+];
+let index=0,answers=Array(questions.length).fill(null);
+const $=id=>document.getElementById(id);
+function show(id){["intro","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo({top:0,behavior:"smooth"})}
+function render(){const q=questions[index];$("step").textContent=`QUESTION ${String(index+1).padStart(2,"0")} / ${questions.length}`;$("pct").textContent=Math.round((index+1)/questions.length*100)+"%";$("bar").style.width=((index+1)/questions.length*100)+"%";$("category").textContent=q.c;$("question").textContent=q.q;$("options").innerHTML="";q.a.forEach((a,i)=>{const b=document.createElement("button");b.className="option"+(answers[index]===i?" selected":"");b.innerHTML=`<span class="letter">${String.fromCharCode(65+i)}</span><span>${a}</span>`;b.onclick=()=>{answers[index]=i;renderOptions();$("next").disabled=false};$("options").appendChild(b)});$("back").disabled=index===0;$("next").textContent=index===questions.length-1?"查看我的代表色 ✦":"下一题 →";$("next").disabled=answers[index]===null}
+function renderOptions(){[...$("options").children].forEach((b,i)=>b.classList.toggle("selected",answers[index]===i));$("next").disabled=answers[index]===null}
+function calculate(){let scores=Array(colors.length).fill(0);answers.forEach((a,i)=>{const map=[0,1,2,3];let ci;if(i===0||i===3||i===9)ci=[0,1,2,3][a];else if(i===1)ci=[0,1,4,7][a];else if(i===2)ci=[0,1,2,3][a];else if(i===4)ci=[0,1,4,6][a];else if(i===5)ci=[0,1,4,3][a];else if(i===6)ci=[3,1,6,4][a];else if(i===7)ci=[1,4,6,2][a];else if(i===8)ci=[4,0,3,2][a];else if(i===10)ci=[0,1,2,4][a];else ci=[0,1,2,3][a];scores[ci]+=1+((i*7+a*3)%3)*.12;});let chosen=scores.indexOf(Math.max(...scores));const c=colors[chosen];$("name").textContent=c.name;$("cn").textContent=c.cn;$("swatch").style.background=c.hex;$("hex").textContent=c.hex;$("hexline").textContent=c.hex;$("description").textContent=c.desc;$("tags").innerHTML=c.tags.map(t=>`<span class="tag">${t}</span>`).join("");$("palette").innerHTML=c.support.map(s=>`<div class="chip"><div class="chip-color" style="background:${s[1]}"></div><div class="chip-name">${s[0]}</div><div class="chip-hex">${s[1]}</div></div>`).join("");show("result")}
+$("start").onclick=()=>{index=0;show("quiz");render()};$("back").onclick=()=>{if(index>0){index--;render()}};$("next").onclick=()=>{if(answers[index]===null)return;if(index<questions.length-1){index++;render()}else calculate()};$("again").onclick=()=>{answers=Array(questions.length).fill(null);index=0;show("intro")};$("copy").onclick=async()=>{const t=$("hexline").textContent;try{await navigator.clipboard.writeText(t);$("copy").textContent="已复制 ✓"}catch(e){$("copy").textContent=t}setTimeout(()=>$("copy").textContent="复制色号",1800)};
+$("save").onclick=()=>window.print();
+</script>
+</body>
+</html>
